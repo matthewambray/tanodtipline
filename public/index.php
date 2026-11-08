@@ -1,0 +1,1 @@
+   <?php echo "It works — public/ is being served."; ?>

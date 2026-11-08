@@ -1,0 +1,7 @@
+{
+    "name": "tanodtipline/project",
+    "description": "TanodTipLine — Confidential Community Crime Tip System (IT 107 Final Laboratory Project)",
+    "require": {
+        "phpmailer/phpmailer": "^6.9"
+    }
+}

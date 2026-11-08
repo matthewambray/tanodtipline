@@ -1,0 +1,23 @@
+# Secrets — never committed, ever. If a real value lands here even once
+# and gets pushed, protection 11 (section 12) scores zero for the whole
+# project, because Git keeps it in history even after you delete it later.
+secure/config.php
+
+# Composer dependencies (PHPMailer etc.) — reinstalled with `composer install`,
+# never committed.
+vendor/
+
+# Real error log — may contain stack traces, file paths, or query details
+# that shouldn't be public even in your own repo.
+secure/error.log
+*.log
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated reports/exports you don't need to version
+*.pdf
+!docs/**/*.pdf
