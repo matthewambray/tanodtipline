@@ -37,3 +37,23 @@ const IP_BLOCK_THRESHOLD = 8;         // 8 + D2 (failures in 10 minutes, any acc
 const AUTH_QUESTION_A = 1; // Q1 — What was the name of your first pet?
 const AUTH_QUESTION_B = 4; // Q4 — What is your mother's maiden first name?
 const AUTH_QUESTION_C = 6; // Q6 — What was the first song you learned by heart?
+
+// Service Barangay dropdown (system field) — Magallanes, Agusan del Norte's
+// 8 official barangays. The server checks every submission against this
+// exact list — never trust a value just because it came from a <select>.
+const SERVICE_BARANGAYS = [
+    'Buhang', 'Caloc-an', 'Guiasan', 'Marcos',
+    'Poblacion', 'Santo Niño', 'Santo Rosario', 'Taod-oy',
+];
+
+// Security question bank (handout section 5) — index matches Q number.
+const SECURITY_QUESTION_BANK = [
+    1 => "What was the name of your first pet?",
+    2 => "Who was your best friend in elementary school?",
+    3 => "Who was your favorite teacher in high school?",
+    4 => "What is your mother's maiden first name?",
+    5 => "What street did you live on in Grade 1?",
+    6 => "What was the first song you learned by heart?",
+    7 => "What was the name of your elementary school?",
+    8 => "What dish did you cook for the first time?",
+];
