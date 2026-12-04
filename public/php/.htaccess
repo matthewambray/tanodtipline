@@ -1,0 +1,3 @@
+# These files are included by pages; nobody should ever request them directly.
+# (Each file also refuses direct access in PHP, as a second layer.)
+Require all denied

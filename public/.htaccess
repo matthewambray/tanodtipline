@@ -1,0 +1,16 @@
+# Protection 15: no directory listings, no stack traces, one plain "Page Not Found".
+Options -Indexes
+ErrorDocument 403 "Page Not Found"
+ErrorDocument 404 "Page Not Found"
+ErrorDocument 500 "Something went wrong. Please try again later."
+
+<IfModule mod_php.c>
+  php_flag display_errors off
+  php_flag display_startup_errors off
+  php_flag expose_php off
+</IfModule>
+
+# Hide dotfiles and backups/logs/sql that might be dropped here by mistake
+<FilesMatch "(^\.|\.(sql|log|bak|old|orig|swp|md|json|lock)$)">
+  Require all denied
+</FilesMatch>

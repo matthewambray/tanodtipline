@@ -1,0 +1,9 @@
+# Project root. If XAMPP's htdocs points here, nothing outside public/ is served.
+Options -Indexes
+ErrorDocument 403 "Page Not Found"
+ErrorDocument 404 "Page Not Found"
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(secure|scripts|vendor|\.git)(/|$) - [R=404,L]
+  RewriteRule ^(composer\.(json|lock)|config\.sample\.php|migration.*\.sql|README\.md)$ - [R=404,L]
+</IfModule>

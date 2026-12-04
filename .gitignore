@@ -21,3 +21,5 @@ Thumbs.db
 # Generated reports/exports you don't need to version
 *.pdf
 !docs/**/*.pdf
+# Claude Code local settings
+.claude/

@@ -21,18 +21,26 @@ require __DIR__ . '/../secure/config.php';
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-$to = $argv[1] ?? SMTP_USERNAME;
+$to = $argv[1] ?? (defined('SMTP_FROM_EMAIL') ? SMTP_FROM_EMAIL : 'test@example.com');
 
 $mail = new PHPMailer(true);
 
 try {
     $mail->isSMTP();
-    $mail->Host       = SMTP_HOST;
-    $mail->SMTPAuth   = true;
-    $mail->Username   = SMTP_USERNAME;
-    $mail->Password   = SMTP_APP_PASSWORD;
-    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-    $mail->Port       = SMTP_PORT;
+    $mail->CharSet = 'UTF-8';
+    $mail->Host = SMTP_HOST;
+    $mail->Port = SMTP_PORT;
+    if (SMTP_USERNAME !== '') {
+        $mail->SMTPAuth   = true;
+        $mail->Username   = SMTP_USERNAME;
+        $mail->Password   = SMTP_APP_PASSWORD;
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    } else {
+        // Mailpit: plain SMTP, no login, no encryption.
+        $mail->SMTPAuth    = false;
+        $mail->SMTPSecure  = '';
+        $mail->SMTPAutoTLS = false;
+    }
 
     $mail->setFrom(SMTP_FROM_EMAIL, SMTP_FROM_NAME);
     $mail->addAddress($to);
@@ -42,7 +50,7 @@ try {
                     . "If you're reading this, your SMTP configuration in "
                     . "secure/config.php works. This script does not touch "
                     . "any application table — it only proves mail delivery.\n\n"
-                    . "Sent at: " . date('Y-m-d H:i:s') . ' (server time)';
+                    . "Sent at: " . gmdate('Y-m-d H:i:s') . ' UTC';
 
     $mail->send();
     echo "OK — test email sent to {$to}\n";
