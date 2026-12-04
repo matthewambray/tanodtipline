@@ -2,41 +2,46 @@
 /**
  * public/php/seed.php
  * ------------------------------------------------------------------
- * Derived from student number 241-01040 → D1 = 4, D2 = 0 (handout
- * section 2.2). These are NOT secrets, so this file is committed.
- * Every lockout timer, length limit and auth-question choice in the
- * whole project reads from here — never hardcode these numbers
- * anywhere else.
+ * Security settings for the whole project. The instructor replaced
+ * the student-number formulas (handout section 2.2) with one fixed
+ * table that everybody uses (section 2.3), so there is no D1 / D2
+ * any more. These are NOT secrets, so this file is committed.
+ *
+ * Every limit, timer and length in the project reads from here —
+ * never hardcode these numbers anywhere else.
  * ------------------------------------------------------------------
  */
 
 declare(strict_types=1);
 
-const SEED_D1 = 4;
-const SEED_D2 = 0;
+// Opened directly in the address bar? Pretend it does not exist (section 15).
+if (basename((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === basename(__FILE__)) { http_response_code(404); exit('Page Not Found'); }
 
-const MIN_USERNAME_LEN   = 7;    // 6 + (D1 mod 3)
-const MAX_USERNAME_LEN   = 16;   // 16 + (D2 mod 5)
-const MIN_PASSWORD_LEN   = 8;    // 8 + (D2 mod 4)
-const MAX_NAME_FIELD_LEN = 20;   // 20 + D2
-const MAX_PASSWORD_LEN   = 64;   // fixed by the handout, not seeded
+const MIN_USERNAME_LEN   = 6;
+const MAX_USERNAME_LEN   = 20;
+const MIN_PASSWORD_LEN   = 8;
+const MAX_NAME_FIELD_LEN = 50;
+const MAX_PASSWORD_LEN   = 64;   // fixed by the handout (4.9)
 
-const FAILS_BEFORE_FORGOT_LINK = 2;   // 2 + (D1 mod 2)
+const FAILS_BEFORE_FORGOT_LINK = 2;
 
-const LOCKOUT_TIER_1_SECONDS = 19;    // 15 + D1
-const LOCKOUT_TIER_2_SECONDS = 38;    // 30 + (2 * D1)
-const LOCKOUT_TIER_3_SECONDS = 76;    // 60 + (4 * D1)
+const LOCKOUT_TIER_1_SECONDS = 15;   // after 3 consecutive failures
+const LOCKOUT_TIER_2_SECONDS = 30;   // after 6
+const LOCKOUT_TIER_3_SECONDS = 60;   // after 9
 
-const OTP_EXPIRY_MINUTES = 3;         // 3 + (D2 mod 3)
+const OTP_EXPIRY_MINUTES = 5;
 
-const IDLE_TIMEOUT_MINUTES = 9;       // 5 + (D1 mod 5)
+// Idle log-out, in seconds. The handout seed value is 15 minutes (15 * 60).
+// For a live demo you can lower it (for example 10) and put it back after.
+const IDLE_TIMEOUT_SECONDS = 10;   // DEMO: back to 15 * 60 after the demo
 
-const IP_BLOCK_THRESHOLD = 8;         // 8 + D2 (failures in 10 minutes, any account)
+const IP_BLOCK_THRESHOLD = 10;       // failures in 10 minutes, any account
 
-// Auth question numbers refer to the bank in handout section 5.
-const AUTH_QUESTION_A = 1; // Q1 — What was the name of your first pet?
-const AUTH_QUESTION_B = 4; // Q4 — What is your mother's maiden first name?
-const AUTH_QUESTION_C = 6; // Q6 — What was the first song you learned by heart?
+// OTP rules that are fixed by handout section 6.2 (not seeded).
+const OTP_MAX_ATTEMPTS           = 3;    // wrong entries before the code is cancelled
+const OTP_RESEND_COOLDOWN_SECONDS = 60;  // wait between sends
+const OTP_MAX_RESENDS            = 3;    // resends allowed ...
+const OTP_RESEND_WINDOW_MINUTES  = 15;   // ... inside this window
 
 // Service Barangay dropdown (system field) — Magallanes, Agusan del Norte's
 // 8 official barangays. The server checks every submission against this
@@ -46,7 +51,8 @@ const SERVICE_BARANGAYS = [
     'Poblacion', 'Santo Niño', 'Santo Rosario', 'Taod-oy',
 ];
 
-// Security question bank (handout section 5) — index matches Q number.
+// Security question bank (handout section 5) — the array key is the Q number.
+// Each user now picks 3 DIFFERENT questions from this bank at registration.
 const SECURITY_QUESTION_BANK = [
     1 => "What was the name of your first pet?",
     2 => "Who was your best friend in elementary school?",
